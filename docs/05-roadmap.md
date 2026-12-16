@@ -10,4 +10,5 @@ Plano detalhado, com entregáveis e gates de saída de cada fase: [08 — Plano 
 - [ ] F5 — Bateria principal confirmatória (H1–H4).
 - [ ] F6 — Ablações, transferência entre modelos, curva de aprendizado, drift, fidelidade.
 - [ ] F7 — Artigo (arXiv) e release no Hugging Face.
-- [ ] F8 — Futuro: biblioteca ou integração (ex.: otimizador no DSPy).
+- [ ] F8 — Futuro: biblioteca (ex.: otimizador no DSPy) e skill de aprendizagem para agentes.
+- [ ] F9 — Futuro: sistema em produção que aprende com usuários reais ([11](11-sistema-em-producao.md)).

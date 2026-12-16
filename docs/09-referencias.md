@@ -55,6 +55,18 @@ Regra: só entra aqui o que foi conferido na fonte (arXiv, anais, página oficia
 | Dror et al. *The Hitchhiker's Guide to Testing Statistical Significance in NLP* | ACL 2018 (P18-1128) | Escolha de testes | 2026-12-16 |
 | Demšar. *Statistical Comparisons of Classifiers over Multiple Data Sets* | JMLR 7 (2006) | Friedman + Nemenyi entre tarefas | 2026-12-16 |
 
+## Aprendizado contínuo em produção (doc 11)
+
+| Referência | ID / venue | Relação | Verificado |
+|---|---|---|---|
+| Sculley et al. *Hidden Technical Debt in Machine Learning Systems* | NeurIPS 2015 | Laços de realimentação e dívida técnica | 2026-12-16 |
+| Zinkevich. *Rules of Machine Learning: Best Practices for ML Engineering* | Google for Developers (developers.google.com/machine-learning/guides/rules-of-ml) | Regras 2, 8, 9, 10, 24, 36, 37 citadas no doc 11 | 2026-12-16 |
+| Joachims, Swaminathan, Schnabel. *Unbiased Learning-to-Rank with Biased Feedback* | arXiv:1608.04468 | Ponderação por propensão inversa para feedback implícito enviesado | 2026-12-16 |
+| Li, Chu, Langford, Wang. *Unbiased Offline Evaluation of Contextual-bandit-based News Article Recommendation Algorithms* | arXiv:1003.5956; WSDM 2011 | Avaliação contrafactual de políticas a partir de logs | 2026-12-16 |
+| Liu et al. *User Feedback in Human-LLM Dialogues: A Lens to Understand Users But Noisy as a Learning Signal* | arXiv:2507.23158 | Feedback implícito é informativo, mas ruidoso como sinal de treino | 2026-12-16 |
+| Chen et al. *Retrospective Learning from Interactions* (RESPECT) | arXiv:2410.13852 | Aprende com sinais implícitos de interações implantadas (ajusta pesos) | 2026-12-16 |
+| Kleine Buening et al. *Aligning Language Models from User Interactions* | arXiv:2603.12273 | Autodestilação a partir de conversas reais (ajusta pesos) | 2026-12-16 |
+
 ## Modelos
 
 | Modelo | Fonte | Verificado |

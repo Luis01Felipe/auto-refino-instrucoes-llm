@@ -7,11 +7,13 @@ Repositório do artigo científico **"Auto Refino de Instruções para LLMs"** (
 Fluxo do projeto: Conceito → Teste → Validação → Comparação → Bateria de testes → Artigo → (futuro) Lib.
 
 Leia antes de trabalhar, nesta ordem:
+0. `docs/10-visao-e-escopo.md` — objetivo (mapa de onde funciona e onde não), cautelas e camadas do programa.
 1. `docs/08-plano-de-execucao.md` — em que fase estamos e qual é o gate de saída.
 2. `docs/06-perguntas-e-hipoteses.md` — perguntas de pesquisa, formalização e hipóteses.
 3. `docs/07-protocolo-experimental.md` — dados, modelos, baselines, estatística, decisões D1–D4.
 4. `docs/01-concepcao.md` — diagrama original; `docs/04-extensao-drift.md` — drift.
-5. `docs/09-referencias.md` — o que já foi verificado.
+5. `docs/09-referencias.md` e `REFERENCIAS.md` — o que já foi verificado.
+6. `docs/11-sistema-em-producao.md` — camada futura de aprendizado contínuo com usuários (não é escopo confirmatório).
 
 ## Invariantes do desenho (não quebrar)
 
@@ -33,7 +35,8 @@ Leia antes de trabalhar, nesta ordem:
 6. **Resultados negativos são publicados.** Nunca descarte, re-rode seletivamente ou esconda um run porque o resultado foi ruim. Reexecução só pelos critérios de exclusão pré-registrados, e sempre logada.
 7. **Diagnóstico sem chute.** Antes de mudar lógica por causa de um resultado inesperado, inspecione dados reais (payloads, logs JSONL, respostas da LLM, stack traces).
 8. **Modelos são citados pelo ID exato e data.** Ex.: "Gemini 4 Hydrogen" é o modelo rápido do Google lançado em 12/11/2026; confirme IDs na documentação oficial do fornecedor antes de usar e registre-os na configuração do run.
-9. **Pergunte ao Luis** antes de: aprovar um gate marcado com 👤 no plano, gastar acima do teto de orçamento, alterar uma hipótese ou o diagrama da concepção, tornar público um dado novo.
+9. **Escopo não cresce em silêncio.** Ideias novas entram como camada separada ou hipótese exploratória ([10 §4](docs/10-visao-e-escopo.md)); nada vira alegação confirmatória sem novo pré-registro.
+10. **Pergunte ao Luis** antes de: aprovar um gate marcado com 👤 no plano, gastar acima do teto de orçamento, alterar uma hipótese ou o diagrama da concepção, tornar público um dado novo.
 
 ## Como fazer as tarefas recorrentes
 

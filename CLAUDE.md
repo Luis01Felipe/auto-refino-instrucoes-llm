@@ -16,7 +16,7 @@ Leia antes de trabalhar, nesta ordem:
 ## Invariantes do desenho (não quebrar)
 
 - **Três bancos:** Treino, Validação, Teste Cego (+ reserva selada). O Teste Cego **nunca** entra no loop, nem por casos nem por decisão: seu resultado é reportado, nunca usado para ajustar o sistema.
-- **Separação feedback / gate (D1, proposta pendente de aprovação do Luis):** a LLM Aprendiz recebe erros por caso somente do Treino; a Validação entrega ao gate apenas o score agregado.
+- **Separação feedback / gate (D1, aprovada):** a LLM Aprendiz recebe erros por caso somente do Treino; a Validação entrega ao gate apenas o score agregado.
 - **Commit/Rollback por score global** na Validação, com teste estatístico pareado (D2, a implementar na F2), nunca por caso isolado.
 - **Validador híbrido:** métricas determinísticas em Python sempre que possível; LLM juíza só onde código não resolve, de **família distinta** da Executora e da Aprendiz, calibrada contra humanos (D4).
 - **Orçamento igual** entre métodos comparados (D3).

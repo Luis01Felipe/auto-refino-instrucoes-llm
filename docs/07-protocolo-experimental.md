@@ -4,11 +4,11 @@
 
 ## 1. Decisões de desenho que protegem a validade
 
-### D1 — Separação feedback / gate / teste (proposta de ajuste ao diagrama)
+### D1 — Separação feedback / gate / teste (aprovada pelo Luis em 2026-12-16; diagrama de [01](01-concepcao.md) atualizado)
 
 No diagrama atual ([01](01-concepcao.md)), o relatório de erros da **Validação** volta para a LLM Aprendiz, e o mesmo banco decide o Commit/Rollback. Isso transforma a Validação em dado de treino e superestima o score do gate (*overfitting adaptativo do holdout*, Dwork et al., 2015). Além disso, o caminho "Não generalizou no Teste Cego → aumentar Poda" usa o resultado do Teste Cego para mudar o sistema, o que vaza o teste por decisão, mesmo sem vazar casos.
 
-Proposta (recomendada):
+Regra adotada:
 
 | Banco | Quem vê | O que sai dele |
 |---|---|---|

@@ -6,7 +6,7 @@ Sequência do projeto: **Conceito → Teste → Validação → Comparação →
 - Perguntas de pesquisa, formalização e hipóteses ([06](06-perguntas-e-hipoteses.md)).
 - Protocolo experimental ([07](07-protocolo-experimental.md)) e referências verificadas ([09](09-referencias.md)).
 - Instruções de operação dos agentes ([CLAUDE.md](../CLAUDE.md)).
-- **Gate 👤:** Luis aprova as decisões D1–D4 e a lista de hipóteses.
+- **Gate 👤:** Luis aprova as decisões D1–D4 e a lista de hipóteses. (D1 aprovada em 2026-12-16.)
 
 ## F1 — Dados, modelos e orçamento
 - Confirmar licenças pendentes e preencher um data card por dataset ([templates/data-card.md](templates/data-card.md)).

@@ -31,6 +31,8 @@ LLM Aprendiz (com Tools de análise de dados, predição e código) → Compacta
 | [07 — Protocolo experimental](docs/07-protocolo-experimental.md) | Dados, modelos, baselines, métricas, estatística, ameaças à validade e reprodutibilidade |
 | [08 — Plano de execução](docs/08-plano-de-execucao.md) | Fases F0–F8 com entregáveis e gates de saída |
 | [09 — Referências](docs/09-referencias.md) | Referências conferidas na fonte |
+| [10 — Visão e escopo](docs/10-visao-e-escopo.md) | Objetivo do artigo como mapa de onde funciona, cautelas, camadas (artigo, produção, lib, skill) |
+| [11 — Sistema em produção](docs/11-sistema-em-producao.md) | Teoria, diagrama e roadmap de um sistema que aprende continuamente com os usuários |
 | [Templates](docs/templates/) | Data card e pré-registro |
 
 ## Estrutura do repositório

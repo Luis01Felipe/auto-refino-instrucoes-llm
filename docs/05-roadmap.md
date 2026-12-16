@@ -1,12 +1,13 @@
 # 05 — Roadmap
 
-- [ ] Definir título provisório e hipótese central.
-- [ ] Escolher 2–3 datasets/tarefas (preferência: tabulares com regras não triviais e com possibilidade de simular drift).
-- [ ] Conferir e completar as referências do related work (ver [03](03-posicionamento-cientifico.md)).
-- [ ] Implementar o núcleo do loop (domínio + casos de uso) sobre as portas em `src/auto_refino/domain/ports.py`.
-- [ ] Implementar adapters: provedores de LLM (Aprendiz, Executora, Juíza de modelo distinto), Tools, repositório versionado do `LEARNING.md`.
-- [ ] Implementar baselines: zero-shot, RAG simples, LoRA/QLoRA.
-- [ ] Rodar ablações (sem Tools, sem Rollback/Poda, sem janela deslizante).
-- [ ] Experimento de drift (sudden + recurring).
-- [ ] Integrar o monitor de drift ao diagrama principal.
-- [ ] Escolher venue e conferir prazo.
+Plano detalhado, com entregáveis e gates de saída de cada fase: [08 — Plano de Execução](08-plano-de-execucao.md).
+
+- [x] F0 — Fundamentos: perguntas de pesquisa, hipóteses, protocolo, referências verificadas, instruções dos agentes.
+- [ ] F1 — Dados, modelos e orçamento: data cards, licenças, contaminação, splits selados, gerador sintético.
+- [ ] F2 — Núcleo do sistema: loop, gate estatístico, adapters de LLM, tools em sandbox, logging e cache.
+- [ ] F3 — Piloto e congelamento do pré-registro (tag `prereg-v1`).
+- [ ] F4 — Baselines: ML clássico, ICL, RAG, GEPA/MIPROv2/ACE/TextGrad, LoRA (e GRPO opcional).
+- [ ] F5 — Bateria principal confirmatória (H1–H4).
+- [ ] F6 — Ablações, transferência entre modelos, curva de aprendizado, drift, fidelidade.
+- [ ] F7 — Artigo (arXiv) e release no Hugging Face.
+- [ ] F8 — Futuro: biblioteca ou integração (ex.: otimizador no DSPy).

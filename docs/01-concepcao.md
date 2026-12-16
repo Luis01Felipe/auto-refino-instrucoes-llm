@@ -18,8 +18,8 @@ Criar um sistema de auto-aprendizagem em que a IA modifica as próprias instruç
 
 | Componente | Papel |
 |---|---|
-| **Banco de Treino** | Extração inicial de padrões pela LLM Aprendiz |
-| **Banco de Validação** | Usado no loop de ajuste (Commit/Rollback) |
+| **Banco de Treino** | Extração de padrões pela LLM Aprendiz e fonte única do feedback por caso (D1) |
+| **Banco de Validação** | Usado só pelo gate de Commit/Rollback, que recebe apenas o score agregado (D1) |
 | **Banco de Teste Cego** | Isolado; nunca entra no loop. Só mede generalização no final |
 | **Tools** | Análise de Dados, Predição e Execução de Código, usadas pela Aprendiz para descobrir padrões estatísticos |
 | **LLM Aprendiz** | Extrai padrões e corrige falhas, gerando regras candidatas |
@@ -28,7 +28,7 @@ Criar um sistema de auto-aprendizagem em que a IA modifica as próprias instruç
 | **LLM Executora** | Responde em lote usando o `LEARNING.md` candidato |
 | **Validador Híbrido** | Scripts/métricas Python + LLM juíza de **modelo distinto** (evita *self-preference bias*) |
 | **Score Gate** | Commit se o score global melhorou vs. a versão estável; senão Rollback |
-| **Auditoria Final** | Executora com a versão estável campeã no Teste Cego |
+| **Auditoria Final** | Executora com a versão estável campeã no Teste Cego, uma única vez; o resultado é reportado, não usado para ajustar |
 | **Estratégia de produção** | `LEARNING.md` completo no system prompt, ou RAG só sobre as lições se não couber |
 
 ## Estrutura sugerida do `LEARNING.md`
@@ -41,14 +41,16 @@ Criar um sistema de auto-aprendizagem em que a IA modifica as próprias instruç
 
 ## Diagrama de Execução
 
+> Atualizado em 2026-12-16 com a decisão **D1** (aprovada pelo Luis): o feedback por caso vem só do Treino, a Validação entrega apenas o score agregado ao gate e o Teste Cego é auditado uma única vez, sem voltar ao loop. Ver [07 §1](07-protocolo-experimental.md).
+
 ```mermaid
 flowchart TD
     %% 1. Divisão de Dados
     subgraph Dados ["1. Divisão de Dados (Anti-Overfitting)"]
         direction LR
-        DB_Treino[("Banco de Treino<br/>(Extração inicial de padrões)")]
-        DB_Val[("Banco de Validação<br/>(Usado no loop de ajuste)")]
-        DB_Cego[("Banco de Teste Cego<br/>(Isolado — nunca entra no loop)")]
+        DB_Treino[("Banco de Treino<br/>(Padrões + feedback por caso)")]
+        DB_Val[("Banco de Validação<br/>(Só o gate: score agregado)")]
+        DB_Cego[("Banco de Teste Cego<br/>(Selado — uma auditoria, nunca volta ao loop)")]
     end
 
     %% 2. Aprendizado e Consolidação
@@ -67,34 +69,40 @@ flowchart TD
     end
 
     %% 3. Loop de Validação Controlada
-    subgraph Validacao ["3. Loop de Validação e Controle de Regressão"]
-        LLM2["LLM Executora<br/>(Testa em lote)"]
-        Validador["Validador Híbrido<br/>(Scripts/Métricas Python +<br/>LLM Juíza de modelo distinto)"]
-        ScoreGate{"Score Global no lote<br/>melhorou vs. versão estável?"}
+    subgraph Validacao ["3. Loop de Feedback (Treino) e Gate (Validação)"]
+        LLM2_Tr["LLM Executora<br/>(Minibatch do Treino)"]
+        LLM2_Val["LLM Executora<br/>(Lote de Validação)"]
+        Validador["Validador Híbrido<br/>(Scripts/Métricas Python +<br/>LLM Juíza de família distinta)"]
+        Feedback["Relatório de Erros por Caso<br/>(somente casos do Treino)"]
+        ScoreGate{"Score global na Validação melhorou<br/>vs. estável? (teste pareado)"}
         Commit["Commit: Promove candidata<br/>a nova versão estável"]
         Rollback["Rollback: Descarta candidata<br/>e restaura versão estável"]
-        MetaGate{"Atingiu meta de<br/>qualidade?"}
-        Feedback["Gera Relatório de Erros e Acertos<br/>(Análise agregada da validação)"]
+        GapGate{"Gap Treino − Validação<br/>acima do limite?"}
+        MetaGate{"Atingiu meta ou<br/>esgotou orçamento?"}
 
-        Learning -->|"Passa versão candidata"| LLM2
-        DB_Val -->|"Envia casos reais"| LLM2
-        LLM2 -->|"Respostas em lote"| Validador
-        DB_Val -.->|"Gabarito real"| Validador
-        Validador --> ScoreGate
+        Learning -->|"Passa versão candidata"| LLM2_Tr
+        Learning -->|"Passa versão candidata"| LLM2_Val
+        DB_Treino -->|"Minibatch"| LLM2_Tr
+        DB_Val -->|"Casos de validação"| LLM2_Val
+        LLM2_Tr -->|"Respostas"| Validador
+        LLM2_Val -->|"Respostas"| Validador
+        Validador -->|"Erros por caso (Treino)"| Feedback
+        Validador -->|"Só o score agregado (Validação)"| ScoreGate
 
         ScoreGate -->|"Sim (Sem regressão)"| Commit
-        ScoreGate -->|"Não (Quebrou regras antigas)"| Rollback
+        ScoreGate -->|"Não"| Rollback
         Rollback --> Feedback
-        Commit --> MetaGate
+        Commit --> GapGate
+        GapGate -->|"Sim (Overfitting)"| Poda
+        GapGate -->|"Não"| MetaGate
         MetaGate -->|"Não (Ainda há margem)"| Feedback
         Feedback -->|"Envia diagnóstico para corrigir"| LLM1
     end
 
     %% 4. Auditoria Final e Deploy
     subgraph Producao ["4. Auditoria Final e Estratégia de Produção"]
-        LLM_Cego["Auditoria Final<br/>(LLM Executora com versão estável)"]
-        OverfitGate{"Generalizou bem<br/>no Teste Cego?"}
-        AjusteGen["Sinaliza Overfitting:<br/>Aumentar Poda / simplificar regras<br/>(sem vazar casos do Teste Cego)"]
+        LLM_Cego["Auditoria Final única<br/>(LLM Executora com versão estável)"]
+        Relatorio["Resultado reportado como está<br/>(não ajusta o sistema; correção exige<br/>Teste Cego v2 da reserva selada)"]
         ContextGate{"LEARNING.md cabe com<br/>folga na janela de contexto?"}
         ProdDireto(["Produção Direta:<br/>System Prompt + LEARNING.md completo"])
         ProdRAG(["Produção Escalável (RAG):<br/>Recupera só lições relevantes por query"])
@@ -102,11 +110,8 @@ flowchart TD
         MetaGate -->|"Sim (Pronto para auditoria)"| LLM_Cego
         Learning -->|"Versão estável campeã"| LLM_Cego
         DB_Cego -->|"Casos inéditos"| LLM_Cego
-        LLM_Cego --> OverfitGate
-
-        OverfitGate -->|"Não"| AjusteGen
-        AjusteGen -->|"Reforça generalização"| Poda
-        OverfitGate -->|"Sim"| ContextGate
+        LLM_Cego --> Relatorio
+        Relatorio --> ContextGate
         ContextGate -->|"Sim (Enxuto)"| ProdDireto
         ContextGate -->|"Não (Muitas regras)"| ProdRAG
     end
@@ -119,9 +124,9 @@ flowchart TD
     classDef prod fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
 
     class DB_Treino,DB_Val,DB_Cego db
-    class LLM1,LLM2,Validador,LLM_Cego llm
+    class LLM1,LLM2_Tr,LLM2_Val,Validador,LLM_Cego llm
     class Learning file
-    class ScoreGate,MetaGate,OverfitGate,ContextGate gate
+    class ScoreGate,GapGate,MetaGate,ContextGate gate
     class ProdDireto,ProdRAG prod
 ```
 

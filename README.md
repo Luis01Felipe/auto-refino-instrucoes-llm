@@ -31,6 +31,7 @@ LLM Aprendiz (com Tools de análise de dados, predição e código) → Compacta
 | [07 — Protocolo experimental](docs/07-protocolo-experimental.md) | Dados, modelos, baselines, métricas, estatística, ameaças à validade e reprodutibilidade |
 | [08 — Plano de execução](docs/08-plano-de-execucao.md) | Fases F0–F8 com entregáveis e gates de saída |
 | [09 — Referências](docs/09-referencias.md) | Referências conferidas na fonte |
+| [12 — Roadmap em instruções exatas](docs/12-roadmap/00-indice.md) | Passo a passo executável do projeto, seção por seção, com entradas, saídas e critérios de pronto |
 | [Templates](docs/templates/) | Data card e pré-registro |
 
 ## Estrutura do repositório

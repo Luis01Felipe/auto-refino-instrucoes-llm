@@ -46,12 +46,11 @@ Sequência do projeto: **Conceito → Teste → Validação → Comparação →
 - Ablações: sem tools, sem rollback, sem poda, $k$ = 1 vs. $k$ > 1, sem região de confiança.
 - Transferência entre modelos (H6), curva de aprendizado vs. ML (H8), fidelidade das regras (H10).
 - Drift: súbito e recorrente no T1 e em um dataset real com drift simulado (H9).
-- Usuários simulados com feedback ruidoso, atrasado e adversarial (H11; ver [11](11-sistema-em-producao.md)).
 - **Gate:** todas as análises exploratórias rotuladas como tal.
 
 ## F7 — Artigo e publicação
 - Escrita em inglês (LaTeX), com seção de limitações e desvios do pré-registro.
-- Seção de arquitetura proposta para produção com aprendizado contínuo ([11](11-sistema-em-producao.md)), rotulada como proposta.
+- Seção extra de aplicação/discussão: como usar o sistema pronto para melhorar sistemas em produção ([11](11-sistema-em-producao.md)). É demonstrativa de impacto, rotulada como proposta, sem hipótese nem experimento próprio.
 - Release: código com tag de versão, splits/logs/artefatos/resultados no Hugging Face (repositório de dataset), página do paper no Hugging Face após o arXiv.
 - Revisão interna: cada número do texto precisa apontar para um run e uma linha do log.
 - Escolha de venue com prazos conferidos na data (BRACIS, ENIAC, workshops de NeurIPS/ICLR/ICML/ACL).

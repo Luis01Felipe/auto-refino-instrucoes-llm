@@ -1,6 +1,6 @@
 # 11 — Sistema em Produção com Aprendizado Contínuo
 
-> **Status:** teoria e roadmap (camada B de [10](10-visao-e-escopo.md)). Nada aqui é resultado. A parte testável no artigo é o estudo exploratório H11 com usuários simulados; a validação com usuários reais é trabalho futuro.
+> **Status:** extra demonstrativo (camada B de [10](10-visao-e-escopo.md)), **não prioritário**. Entra no artigo como seção de aplicação/discussão: "com o sistema pronto, é assim que você o usa para melhorar os sistemas que já tem em produção". Não tem hipótese nem experimento próprio; nada aqui é resultado.
 
 ## 1. Objetivo
 
@@ -96,11 +96,11 @@ flowchart TD
 
 Princípios do *Rules of ML* do Google que guiam o roadmap: começar com métricas antes do modelo (regra 2), conhecer os requisitos de atualização do sistema (regra 8), detectar problemas antes de exportar um modelo (regra 9), vigiar falhas silenciosas (regra 10), medir o delta entre modelos (regra 24) e medir a diferença entre treino e serviço (regra 37). Aqui, "modelo" é a versão do `LEARNING.md`.
 
-## 6. Como isso entra no artigo sem inflar o escopo
+## 6. Como isso entra no artigo
 
-- **Seção de arquitetura proposta** com o diagrama acima e o roadmap, rotulada como proposta.
-- **H11 (exploratória):** sobre o gerador sintético T1, usuários simulados geram feedback com ruído, atraso, viés de seleção e uma fração adversarial. Medir: (a) quanto do desempenho com gabarito limpo é recuperado; (b) robustez a envenenamento com e sem suporte mínimo; (c) viés com e sem fração de exploração. Entra na F6, com orçamento próprio e sem afetar a família confirmatória.
-- **Validação com usuários reais:** trabalho futuro (candidato a um segundo artigo), com pré-registro próprio e revisão de privacidade.
+- **Seção de aplicação/discussão** com o diagrama e o roadmap acima, rotulada como arquitetura proposta. Mostra o impacto prático da tecnologia sem alegar que foi validada em produção.
+- **Sem hipótese e sem experimento próprio.** Não consome orçamento nem tempo da bateria principal (camada A).
+- **Trabalho futuro (F9):** implementar os níveis P1–P4 num caso real, com pré-registro próprio e revisão de privacidade.
 
 ## 7. Referências desta seção
 

@@ -32,11 +32,11 @@ O escopo confirmatório do artigo **não cresce**. Novas ambições entram como 
 | Camada | O que é | Status no artigo |
 |---|---|---|
 | **A. Sistema base de autoaprendizado** | O loop sobre datasets (F1–F6) | **Confirmatório** (H1–H4) + exploratório (H5–H10) |
-| **B. Sistema em produção que aprende continuamente** | Teoria, diagrama e roadmap de um sistema que aprende com o comportamento dos usuários, não só com datasets ([11](11-sistema-em-producao.md)) | Seção de arquitetura proposta + estudo **exploratório** com usuários simulados (H11). Validação com usuários reais é trabalho futuro (candidato a um segundo artigo) |
+| **B. Sistema em produção que aprende continuamente** | Teoria, diagrama e roadmap de um sistema que aprende com o comportamento dos usuários, não só com datasets ([11](11-sistema-em-producao.md)) | **Extra, não prioritário.** Seção de aplicação/discussão que demonstra o impacto ("com o sistema pronto, você pode usá-lo assim nos seus sistemas em produção"). Fora das hipóteses e sem experimento próprio. Validação com usuários reais é trabalho futuro |
 | **C. Biblioteca** | Núcleo empacotado; caminho natural é um otimizador compatível com o DSPy, que já tem público | F8, depois do artigo |
 | **D. Skill de aprendizagem para agentes (Claude)** | O `LEARNING.md` é exatamente o formato que um agente consegue ler, aplicar e melhorar a cada sessão | F8; é o uso mais imediato dos resultados |
 
-Regra: nada das camadas B, C e D vira alegação confirmatória sem novo pré-registro.
+**Prioridade (decisão do Luis, 2026-12-16):** a camada A é a prioridade. A camada B é um extra demonstrativo no documento e não consome esforço da bateria de testes. Regra: nada das camadas B, C e D vira alegação confirmatória sem novo pré-registro.
 
 ## 5. Insumos a incorporar
 

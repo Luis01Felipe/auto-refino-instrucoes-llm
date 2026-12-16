@@ -59,7 +59,6 @@ Notação: $S(\cdot)$ é a métrica primária no **Teste Cego**; ZS = zero-shot 
 - **H8 — ML clássico.** Curva de aprendizado em $n_{treino} \in \{50, 100, 250, 500, 1000, \text{todos}\}$: não-inferioridade ao melhor modelo clássico para $n \le 250$; gap quantificado para $n$ maior. Comparação obrigatória com uma árvore de decisão / conjunto de regras **com o mesmo orçamento de regras** do `LEARNING.md` (se uma árvore rasa empatar, a LLM não está agregando na tarefa).
 - **H9 — Drift.** Após drift súbito, a Proposta com janela deslizante recupera $S$ pré-drift com menos exemplos novos e menor custo que re-treinar o LoRA; sem janela, o Rollback trava (ver [04](04-extensao-drift.md)).
 - **H10 — Fidelidade das regras.** Remover/alterar uma regra específica do `LEARNING.md` muda as respostas dos casos que ela cobre mais do que as dos demais (teste de intervenção causal sobre o artefato interpretável).
-- **H11 — Aprendizado com usuários simulados (camada B, [11](11-sistema-em-producao.md)).** Com feedback ruidoso, atrasado, enviesado e parcialmente adversarial sobre o T1, o loop recupera a maior parte do desempenho obtido com gabarito limpo; suporte mínimo por regra reduz o efeito do envenenamento; uma fração de exploração reduz o viés de seleção.
 
 ## 5. Resultados que refutariam a proposta (e que serão publicados)
 

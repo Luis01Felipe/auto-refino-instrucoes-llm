@@ -12,7 +12,7 @@ Um sistema que simula um aprendizado de máquina auto-supervisionado por reforç
 
 ## O Objetivo
 
-Criar um sistema de auto-aprendizagem em que a IA modifica as próprias instruções para otimizar o desempenho na tarefa, suprindo a necessidade de Fine-Tuning ou RAG quando estes seriam usados apenas para capturar padrões ou informações de um conjunto de dados. A hipótese é atingir cerca de 80 a 90% do desempenho de um Fine-Tuning a uma fração do custo, com ganho de modularidade (o `LEARNING.md` é transferível para qualquer LLM), interpretabilidade e menor complexidade técnica.
+Criar um sistema de auto-aprendizagem em que a IA modifica as próprias instruções para otimizar o desempenho na tarefa, suprindo a necessidade de Fine-Tuning ou RAG quando estes seriam usados apenas para capturar padrões ou informações de um conjunto de dados. A hipótese central é recuperar a maior parte do ganho de um Fine-Tuning (critério numérico pré-registrado em [06 — H3](docs/06-perguntas-e-hipoteses.md)) a uma fração do custo, com ganho de interpretabilidade, menor complexidade técnica e um artefato potencialmente transferível entre LLMs (H6). Essas são hipóteses a testar, não resultados.
 
 ## Arquitetura em uma frase
 
@@ -26,7 +26,12 @@ LLM Aprendiz (com Tools de análise de dados, predição e código) → Compacta
 | [02 — Pontos fortes e riscos](docs/02-pontos-fortes-e-riscos.md) | Análise crítica da arquitetura e mitigações |
 | [03 — Posicionamento científico](docs/03-posicionamento-cientifico.md) | Related work, diferenciais, metodologia (baselines, ablação, métricas) e venues |
 | [04 — Extensão: Drift](docs/04-extensao-drift.md) | Data/Concept Drift, janela deslizante, tipos de drift e monitor em produção |
-| [05 — Roadmap](docs/05-roadmap.md) | Próximos passos do artigo e do experimento |
+| [05 — Roadmap](docs/05-roadmap.md) | Checklist das fases do projeto |
+| [06 — Perguntas e hipóteses](docs/06-perguntas-e-hipoteses.md) | Perguntas de pesquisa, formalização do "RL via prompt" e hipóteses falseáveis |
+| [07 — Protocolo experimental](docs/07-protocolo-experimental.md) | Dados, modelos, baselines, métricas, estatística, ameaças à validade e reprodutibilidade |
+| [08 — Plano de execução](docs/08-plano-de-execucao.md) | Fases F0–F8 com entregáveis e gates de saída |
+| [09 — Referências](docs/09-referencias.md) | Referências conferidas na fonte |
+| [Templates](docs/templates/) | Data card e pré-registro |
 
 ## Estrutura do repositório
 
@@ -48,4 +53,4 @@ LLM Aprendiz (com Tools de análise de dados, predição e código) → Compacta
 
 ## Status
 
-Fase de concepção. O código em `src/` é apenas um esqueleto das portas do domínio; nenhum experimento foi executado ainda.
+Fase F0 concluída (fundamentos científicos). Próxima: F1 (dados, modelos e orçamento). O código em `src/` é apenas um esqueleto das portas do domínio; nenhum experimento foi executado ainda.

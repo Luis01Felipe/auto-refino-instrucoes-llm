@@ -4,12 +4,25 @@ Para não ser barrado por "falta de novidade", o artigo precisa se posicionar cl
 
 ## Trabalhos relacionados
 
-- **Otimização Automática de Prompts (APO) e gradientes textuais:** OPRO, ProTeGi, TextGrad, DSPy/MIPRO. Uma LLM avalia falhas num dataset e reescreve o prompt.
-- **Aprendizado contínuo sem Fine-Tuning (memória agêntica):** Memento ("Fine-tuning LLM Agents without Fine-tuning LLMs"), EvolveMem, StructMem. Evoluem o sistema via memória externa estruturada.
-- **Reflexão verbal:** Reflexion.
-- **Preservação de capacidades em agentes auto-evolutivos:** "Do Self-Evolving Agents Forget?" (UIUC). Agentes que reescrevem instruções/memória tendem a esquecer tarefas antigas sem travas de retenção.
+Referências conferidas, com IDs e venues, em [09 — Referências](09-referencias.md).
 
-> TODO: levantar referências completas (autores, ano, venue, arXiv id) antes de escrever a seção. As referências acima vieram da fase de concepção e precisam ser conferidas.
+- **Otimização automática de prompts (APO) e gradientes textuais:** OPRO, ProTeGi, TextGrad, DSPy/MIPROv2 e **GEPA** (ICLR 2026, que já compara evolução reflexiva de prompt com GRPO nos pesos).
+- **Engenharia de contexto que evolui:** **ACE** (*Agentic Context Engineering*, ICLR 2026) e **Dynamic Cheatsheet**. São os vizinhos mais próximos: um "playbook" textual atualizado incrementalmente a partir de feedback de execução.
+- **"RL via contexto":** **Training-Free GRPO** (vantagem semântica relativa por grupo, conhecimento experiencial como *token prior*) e **Reflexion** (*verbal reinforcement learning*).
+- **Aprendizado por experiência e memória agêntica:** ExpeL, Memento, EVOLVEMEM, StructMem.
+- **Preservação de capacidades:** *Do Self-Evolving Agents Forget?* (UIUC). Agentes que reescrevem instruções/memória tendem a esquecer tarefas antigas sem travas de retenção.
+
+### Lacuna honesta frente ao estado da arte
+
+ACE, Dynamic Cheatsheet e Training-Free GRPO já mostram que "aprender no contexto, sem mexer nos pesos" funciona. Portanto **a ideia geral não é nova** e o artigo não pode se apresentar assim. A novidade precisa vir do que esses trabalhos não fazem ou não medem:
+
+1. Extração de regras **guiada por tools analíticas** (estatística, ML, código) em dados tabulares **e** desestruturados; os trabalhos acima são centrados em agentes e raciocínio.
+2. **Gate estatístico de Commit/Rollback** com separação rígida feedback/validação/teste (D1–D2 em [07](07-protocolo-experimental.md)).
+3. Comparação **frente a frente com ML clássico, LoRA, RAG e APO**, sob orçamento igual, em vários fornecedores e tamanhos de modelo.
+4. **Portabilidade** do artefato entre modelos (H6) e **fidelidade** das regras (H10).
+5. **Adaptação a drift** sem retreino (H9).
+
+Se, na bateria, ACE ou GEPA empatarem com a Proposta sob o mesmo orçamento, o artigo se reposiciona como estudo empírico comparativo (ver [06 §5](06-perguntas-e-hipoteses.md)).
 
 ## Diferenciais (contribuições)
 
@@ -23,6 +36,8 @@ Para não ser barrado por "falta de novidade", o artigo precisa se posicionar cl
 > *Adaptação Contínua a Concept Drift em Sistemas Baseados em LLM sem Retreinamento de Pesos (via Memória Simbólica Versionada e Ferramentas Analíticas)*
 
 ## Metodologia
+
+> Versão completa e atualizada em [06 — Hipóteses](06-perguntas-e-hipoteses.md) e [07 — Protocolo](07-protocolo-experimental.md). O resumo abaixo é da fase de concepção.
 
 ### Tarefas / datasets
 2 ou 3 tarefas em que regras ou padrões nos dados importam: classificação de risco/fraude, triagem médica/jurídica, predição sobre históricos, ou datasets tabulares públicos clássicos convertidos para texto.

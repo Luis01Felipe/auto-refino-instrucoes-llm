@@ -22,6 +22,31 @@ O teste de overfitting dentro do loop passa a ser o **gap treino − validação
 
 `decide()` hoje promove se `score_candidata > score_estável + margem`. Com validação finita, diferenças pequenas são ruído e o gate acaba "aprendendo" o ruído da validação. Na Fase 2: gate com teste pareado (bootstrap pareado ou McNemar) sobre os casos da validação, margem mínima $\delta$ calibrada no piloto, e registro do **número de consultas ao gate** (quanto mais consultas, maior o risco de overfitting adaptativo; reportar).
 
+#### Refinamento proposto para D2 (2026-12-28, **aguarda aprovação do Luis**)
+
+**Problema.** Um critério único de "melhorou" trata mal dois casos:
+
+- **Compactação neutra é rejeitada.** Uma Poda que mantém a nota e reduz o arquivo empata, e empate é Rollback. Isso trava também a poda acionada pelo gap treino − validação.
+- **Regra rara é invisível e regressão concentrada passa.** No McNemar exato unilateral, sem nenhum caso quebrado, são necessários 5 casos corrigidos para p < 0,05 (p = 0,031; com 4, p = 0,063). Na direção oposta, 50 casos corrigidos contra 30 quebrados passam (p = 0,016), mesmo que os 30 sejam da mesma classe crítica.
+
+**Regra proposta.** O critério depende do tipo de edição, declarado antes da avaliação:
+
+| Edição | Critério para Commit |
+|---|---|
+| Adiciona ou altera regras | **Superioridade** no teste pareado, com a margem mínima de D2 |
+| Só remove ou compacta (o arquivo precisa ficar menor em tokens) | **Não-inferioridade**: o limite inferior do IC da diferença fica acima de −δ_poda |
+| Qualquer uma | **Veto** se houver regressão acima do limite em classe ou grupo de casos **protegido**, definido antes do run |
+
+**Cuidados.**
+
+1. **Perdas pequenas se acumulam.** Várias podas seguidas, cada uma dentro da margem, podem somar uma perda grande. Por isso a não-inferioridade é medida contra a **melhor versão já aceita por superioridade**, e não contra a última estável.
+2. **A margem precisa caber no tamanho da Validação.** Em uma poda de fato neutra que muda 6% das respostas (valor ilustrativo; aproximação normal, 5% unilateral), a chance de aprovação é de cerca de 36% com 1.000 casos e δ = 1 p.p., e de 83% com δ = 2 p.p. δ_poda e o tamanho mínimo da Validação saem do piloto (F3).
+3. **Regras raras entram em lotes pequenos e coesos,** para somar casos suficientes sem esconder uma regra ruim entre as boas.
+4. **O veto não chega à Aprendiz.** Ela continua recebendo só Commit ou Rollback (D1). O veto só vale para grupos com um número mínimo de casos, senão reage a ruído.
+5. **Drift.** O grupo protegido evita que a janela deslizante apague casos raros, mas seus gabaritos também envelhecem e precisam de revisão quando houver concept drift.
+
+**Como testar.** No T1 sintético, injetar uma regra rara correta, uma compactação neutra e uma regra que melhora a média, mas quebra uma classe protegida. Comparar o critério único com o proposto em rejeições indevidas e regressões aceitas.
+
 ### D3 — Orçamento igual
 
 Toda comparação entre métodos de otimização (Proposta, GEPA, MIPROv2, ACE, TextGrad) usa o **mesmo orçamento** de chamadas e tokens de otimização, e o mesmo modelo executor. Baselines de ML recebem o mesmo orçamento de busca de hiperparâmetros (mesmo nº de trials, mesma validação). Reportar curvas desempenho × custo (fronteira de Pareto), não só o ponto final.

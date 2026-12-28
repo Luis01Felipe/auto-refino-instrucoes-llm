@@ -26,6 +26,8 @@ Regra: só entra aqui o que foi conferido na fonte (arXiv, anais, página oficia
 | Liu et al. *EVOLVEMEM: Self-Evolving Memory Architecture via AutoResearch for LLM Agents* | arXiv:2605.13941 | Memória que se auto-ajusta (foco em recuperação) | 2026-12-16 |
 | Xu et al. *StructMem: Structured Memory for Long-Horizon Behavior in LLMs* | arXiv:2604.21748 | Memória hierárquica estruturada | 2026-12-16 |
 | Yu et al. *Do Self-Evolving Agents Forget? Capability Degradation and Preservation in Lifelong LLM Agent Adaptation* (UIUC) | arXiv:2605.09315 | Erosão de capacidades; regularizador de retenção (CPE). Motiva H7 | 2026-12-16 |
+| Xue et al. *PAST-Bench: Benchmarking the Foundations of Recursive Self-Improvement in Personal Agents* | arXiv:2608.04003 | Compara agentes com a persistência ligada e desligada; mede se o ganho veio do mecanismo de memória | 2026-12-28 |
+| Nous Research. *Hermes Agent Self-Evolution* (software) | github.com/NousResearch/hermes-agent-self-evolution (`docs/skills.md`) | **Vizinho direto do gate (D2)**: GEPA/MIPROv2 sobre skills, aceite por permutação pareada no holdout e veto por categoria protegida. Lido por um índice da documentação oficial; reconferir no repositório e fixar o commit antes de citar | 2026-12-28 (parcial) |
 
 ## LLMs em dados tabulares, contaminação e ICL
 

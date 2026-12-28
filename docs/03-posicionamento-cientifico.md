@@ -18,6 +18,7 @@ ACE, Dynamic Cheatsheet e Training-Free GRPO já mostram que "aprender no contex
 
 1. Extração de regras **guiada por tools analíticas** (estatística, ML, código) em dados tabulares **e** desestruturados; os trabalhos acima são centrados em agentes e raciocínio.
 2. **Gate estatístico de Commit/Rollback** com separação rígida feedback/validação/teste (D1–D2 em [07](07-protocolo-experimental.md)).
+   **Ressalva (2026-12-28):** o gate estatístico, sozinho, não é inédito. O projeto *Hermes Agent Self-Evolution* (Nous Research) otimiza skills em texto com GEPA e só considera a edição melhor com ganho positivo e p < 0,05 em um teste de permutação pareado no holdout, com veto opcional por categoria protegida. O que não encontramos na documentação dele: um teste selado que nunca participa da decisão de aceitar e uma regra própria para aceitar compactações. A contribuição precisa ser formulada em torno disso e dos demais itens desta lista.
 3. Comparação **frente a frente com ML clássico, LoRA, RAG e APO**, sob orçamento igual, em vários fornecedores e tamanhos de modelo.
 4. **Portabilidade** do artefato entre modelos (H6) e **fidelidade** das regras (H10).
 5. **Adaptação a drift** sem retreino (H9).

@@ -19,7 +19,7 @@ Ao corrigir o caso B, a LLM pode apagar/alterar uma regra e quebrar os casos A e
 
 ### C. Overfitting de prompt ("decoreba")
 A LLM pode escrever regras específicas demais para passar nos casos de validação.
-**Mitigação:** 3 bancos (Treino, Validação, Teste Cego). O Teste Cego nunca entra no loop. Se não generalizar, aumentar a poda/simplificar regras **sem vazar casos do Teste Cego**.
+**Mitigação:** 3 bancos (Treino, Validação, Teste Cego). Dentro do loop, a decoreba é detectada pelo **gap treino − validação**, que aciona mais poda. O Teste Cego nunca entra no loop, nem por casos nem por decisão: se ele mostrar que não generalizou, isso é reportado como resultado, e qualquer correção exige um novo Teste Cego, tirado da reserva selada (D1, ver [07 §1](07-protocolo-experimental.md)).
 
 ### D. LLM validadora vs. métricas determinísticas
 Mesmo modelo julgando o próprio estilo gera *self-preference bias*.

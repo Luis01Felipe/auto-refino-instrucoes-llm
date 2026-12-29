@@ -27,7 +27,13 @@ Regra: só entra aqui o que foi conferido na fonte (arXiv, anais, página oficia
 | Xu et al. *StructMem: Structured Memory for Long-Horizon Behavior in LLMs* | arXiv:2604.21748 | Memória hierárquica estruturada | 2026-12-16 |
 | Yu et al. *Do Self-Evolving Agents Forget? Capability Degradation and Preservation in Lifelong LLM Agent Adaptation* (UIUC) | arXiv:2605.09315 | Erosão de capacidades; regularizador de retenção (CPE). Motiva H7 | 2026-12-16 |
 | Xue et al. *PAST-Bench: Benchmarking the Foundations of Recursive Self-Improvement in Personal Agents* | arXiv:2608.04003 | Compara agentes com a persistência ligada e desligada; mede se o ganho veio do mecanismo de memória | 2026-12-28 |
-| Nous Research. *Hermes Agent Self-Evolution* (software) | github.com/NousResearch/hermes-agent-self-evolution (`docs/skills.md`) | **Vizinho direto do gate (D2)**: GEPA/MIPROv2 sobre skills, aceite por permutação pareada no holdout e veto por categoria protegida. Lido por um índice da documentação oficial; reconferir no repositório e fixar o commit antes de citar | 2026-12-28 (parcial) |
+| Shang et al. *When Self-Evolution Backfires: Pre-Commit Gating against Skill Contamination in LLM Agents* | arXiv:2608.05810 | **Vizinho direto do gate**: valida cada skill em tarefas separadas antes de gravar; mostra queda por acúmulo sem filtro. Candidato a comparação em H2 | 2026-12-29 |
+| Zhang et al. *Library Drift: Diagnosing and Fixing a Silent Failure Mode in Self-Evolving LLM Skill Libraries* | arXiv:2605.19576 | Acúmulo sem sinal de qualidade; aposentadoria por resultado e teto de tamanho. Apoia H7 e a Poda | 2026-12-29 |
+| Ma et al. *Skill-V: Verifiable Self-Evolving Skill Library for Interactive Agents* | arXiv:2610.11781 | Skills como contratos testáveis, revisadas quando o resultado os contradiz | 2026-12-29 |
+| Li et al. *SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks* | arXiv:2602.12670 | Skills curadas ajudam em média; as escritas pelo próprio modelo antes da tarefa ficaram abaixo de não ter skill em três configurações | 2026-12-29 (v4) |
+| Xiong et al. *How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior* | arXiv:2505.16067; ACL 2026 | Propagação de erro pela experiência guardada | 2026-12-29 |
+| Nous Research. *Hermes Agent* (software, MIT) | github.com/NousResearch/hermes-agent, commit `aeae002` | Ciclo contínuo de autoaprimoramento estudado em [13](13-teoria-autoaprimoramento-hermes.md) | 2026-12-29 |
+| Nous Research. *Hermes Agent Self-Evolution* (software, MIT) | github.com/NousResearch/hermes-agent-self-evolution, commit `dd4883f` | **Vizinho direto do gate (D2)**: GEPA/MIPROv2 sobre skills, aceite por permutação pareada, veto por categoria protegida; conjuntos selados em experimento de reparo de código | 2026-12-29 |
 
 ## LLMs em dados tabulares, contaminação e ICL
 

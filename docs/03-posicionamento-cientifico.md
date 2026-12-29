@@ -18,7 +18,12 @@ ACE, Dynamic Cheatsheet e Training-Free GRPO já mostram que "aprender no contex
 
 1. Extração de regras **guiada por tools analíticas** (estatística, ML, código) em dados tabulares **e** desestruturados; os trabalhos acima são centrados em agentes e raciocínio.
 2. **Gate estatístico de Commit/Rollback** com separação rígida feedback/validação/teste (D1–D2 em [07](07-protocolo-experimental.md)).
-   **Ressalva (2026-12-28):** o gate estatístico, sozinho, não é inédito. O projeto *Hermes Agent Self-Evolution* (Nous Research) otimiza skills em texto com GEPA e só considera a edição melhor com ganho positivo e p < 0,05 em um teste de permutação pareado no holdout, com veto opcional por categoria protegida. O que não encontramos na documentação dele: um teste selado que nunca participa da decisão de aceitar e uma regra própria para aceitar compactações. A contribuição precisa ser formulada em torno disso e dos demais itens desta lista.
+   **Ressalva (atualizada em 2026-12-29):** nem o gate estatístico nem a validação antes de gravar são inéditos.
+   - Shang et al. (arXiv:2608.05810) testam cada skill em tarefas separadas antes de aceitá-la e mostram que o acúmulo sem filtro acaba piorando o agente. Não relatam teste estatístico formal no aceite.
+   - O *Hermes Agent Self-Evolution* (Nous Research) exige ganho positivo e p < 0,05 em permutação pareada, com veto opcional por categoria protegida. Em um experimento separado, com reparo de código, também usa um conjunto selado de confirmação, aberto uma única vez. *Correção: a versão anterior desta ressalva dizia que não havíamos encontrado teste selado ali.*
+   - Não encontramos, nesses dois, uma regra de aceite própria para compactações (não-inferioridade, proposta em D2). É busca nossa, não prova de ausência.
+
+   A contribuição do gate precisa ser formulada como **medir quando ele compensa** (poder, qualidade da proposta e tamanho do arquivo, ver [13](13-teoria-autoaprimoramento-hermes.md)), e não como a existência dele.
 3. Comparação **frente a frente com ML clássico, LoRA, RAG e APO**, sob orçamento igual, em vários fornecedores e tamanhos de modelo.
 4. **Portabilidade** do artefato entre modelos (H6) e **fidelidade** das regras (H10).
 5. **Adaptação a drift** sem retreino (H9).
